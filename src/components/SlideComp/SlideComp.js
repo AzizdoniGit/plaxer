@@ -1,6 +1,7 @@
 import React from "react";
 import Slider from "react-slick";
 import "./slidecomp.scss";
+import { TELEGRAM, TELEGRAM_USER } from "../../contacts";
 import { SRLWrapper } from "simple-react-lightbox";
 
 const SlideComp = () => {
@@ -45,7 +46,7 @@ const SlideComp = () => {
           Share with <span className="span-plax">#PLAXER</span>
         </h1>
         <p className="title-text-plax">
-          Follow me <button className="plaxer-btn">@plaxer</button>
+          Follow me on Telegram <a className="plaxer-btn" href={TELEGRAM} target="_blank" rel="noopener noreferrer">@{TELEGRAM_USER}</a>
         </p>
       </div>
 
