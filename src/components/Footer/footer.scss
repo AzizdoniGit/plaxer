@@ -39,10 +39,12 @@
 }
 
 .subtitle-footer{
+   max-width: 260px;
    color: white;
    margin-top: 20px;
    font-size: 15px;
    font-weight: 400;
+   line-height: 1.5;
 }
 
 .addres-footer{
@@ -53,10 +55,11 @@
 }
 
 .btn-brends{
+    display: inline-block;
     color: white;
     padding: 10px 15px 10px 0px;
     margin-top: 10px;
-    font-size: 10px;
+    font-size: 20px;
     transition: 300ms;
 }
 
@@ -70,6 +73,8 @@
 }
 
 .titles-btn-footer{
+    display: block;
+    text-decoration: none;
     color: #999999;
     font-size: 14px;
     font-weight: 700;
@@ -92,6 +97,40 @@
     margin-bottom: 1rem;
 }
 
+.footer-link{
+    color: #8fa6ff;
+    text-decoration: none;
+    transition: 300ms;
+}
+
+.footer-link:hover{
+    color: #0750d0;
+}
+
+.footer-post{
+    margin-bottom: 10px;
+}
+
+.footer-page{
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.footer-bottom{
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(60, 60, 60);
+    color: #8a8a8a;
+    font-size: 13px;
+}
+
+@media only screen and (max-width: 900px){
+    .grid-parent-footer{
+        grid-template-columns: 1fr 1fr;
+        row-gap: 2rem;
+    }
+}
+
 @media only screen and (max-width: 430px){
     .grid-parent-footer{
         display: grid;
@@ -103,5 +142,12 @@
     }
     .hr-footer{
         width: 100%;
+    }
+    .subtitle-footer{
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .footer-bottom{
+        text-align: center;
     }
 }

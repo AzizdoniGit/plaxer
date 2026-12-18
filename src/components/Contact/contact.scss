@@ -119,3 +119,25 @@
     text-align: center;
   }
 }
+
+// real contacts + honest note for the demo form
+.contact-link {
+  color: #8fa6ff;
+  text-decoration: none;
+}
+
+.contact-link:hover {
+  color: #fff;
+}
+
+.contact-notice {
+  max-width: 520px;
+  margin-top: 14px;
+  color: #c9c9e6;
+  font-size: 14px;
+  line-height: 1.5;
+
+  a {
+    color: #8fa6ff;
+  }
+}

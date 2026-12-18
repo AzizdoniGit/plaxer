@@ -4,11 +4,10 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import "./videoland.scss";
 import Footer from "../Footer/Footer";
+import { TELEGRAM, PORTFOLIO } from "../../contacts";
 
 // "Portfolio" page: the site author's real work, in the Plaxer colors.
 // Texts come from the author's portfolio site (azizdoni.netlify.app) — nothing invented.
-const TELEGRAM = "https://t.me/azizdoni_dev";
-const PORTFOLIO = "https://azizdoni.netlify.app/";
 
 const FACTS = [
   { value: "2020", label: "first line of code" },

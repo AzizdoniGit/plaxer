@@ -1,73 +1,73 @@
-import React from 'react';
+import React, { useContext } from 'react';
+import { Link } from "react-router-dom";
 import "./footer.scss"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faTwitter , faFacebookF , faInstagram } from "@fortawesome/free-brands-svg-icons";
+import { faTelegramPlane } from "@fortawesome/free-brands-svg-icons";
+import { Context } from "../../context";
+import { TELEGRAM, TELEGRAM_USER, PORTFOLIO, AUTHOR } from "../../contacts";
+
+// The theme's footer had a made-up London address, the theme seller's e-mail and fake
+// comments. Now: real contacts, the latest posts of this site and its pages.
+const PAGES = [
+  { to: "/", label: "Matches" },
+  { to: "/blog", label: "Blog" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/videoland", label: "Portfolio" },
+  { to: "/admin", label: "Admin (demo)" },
+];
 
 const Footer = () => {
+  const { blog } = useContext(Context)
+  const latest = blog.slice(0, 3)
+
   return (
-    <div>
-       <div className='parent-footer'>
-         <div className='container'>
-           <div className='grid-parent-footer'>
-               <div>
-               <img className="logo" src="/img/logo.png" alt="" />
-               <h3 className='subtext-footer'>Enter your email</h3>
-               <hr className='hr-footer'/>
-               <button className='sub-btn-footer'>➜ &#8291;&#8291; Subscribe</button>
-               <p className='subtitle-footer'>The world without photography will <br/> be meaningless to us.</p>
-               </div>
-               <div>
-                 <h3 className='title-leader-main'>Address</h3>
-                 <h4 className='addres-footer'>Baker Street 223b London, CA 70413 <br/>
-                     Open: 9:30 AM 5:30PM</h4>
-                 <h4 className='addres-footer'>Phone: &#8291; +1 (800) 456 37 11</h4>
-                 <h4 className='addres-footer'>Email: &#8291; support@promo-theme.com</h4>
-                 <div>
-                   <button className='btn-brends'>   
-                  <FontAwesomeIcon
-                    className="twitch-match-icon"
-                    icon={faInstagram}>
+    <footer className='parent-footer'>
+      <div className='container'>
+        <div className='grid-parent-footer'>
+          <div>
+            <img className="logo" src="/img/logo.png" alt="Plaxer" />
+            <p className='subtitle-footer'>
+              A gaming and eSports website built with React: matches, blog, gallery and a demo admin panel.
+            </p>
+          </div>
 
-                  </FontAwesomeIcon>
-                  </button>
-                  <button className='btn-brends'>   
-                  <FontAwesomeIcon
-                    className="twitch-match-icon"
-                    icon={faFacebookF}>
+          <div>
+            <h3 className='title-leader-main'>Contacts</h3>
+            <p className='addres-footer'>
+              Telegram: <a className='footer-link' href={TELEGRAM} target="_blank" rel="noopener noreferrer">@{TELEGRAM_USER}</a>
+            </p>
+            <p className='addres-footer'>
+              Portfolio: <a className='footer-link' href={PORTFOLIO} target="_blank" rel="noopener noreferrer">azizdoni.netlify.app</a>
+            </p>
+            <p className='addres-footer'>Tashkent, Uzbekistan</p>
+            <a className='btn-brends' href={TELEGRAM} target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+              <FontAwesomeIcon icon={faTelegramPlane} />
+            </a>
+          </div>
 
-                  </FontAwesomeIcon>
-                  </button>
-                  <button className='btn-brends'>   
-                  <FontAwesomeIcon
-                    className="twitch-match-icon"
-                    icon={faTwitter}>
+          <div className='footer-end-main__title'>
+            <h3 className='title-leader-main btn-recent'>Recent Posts</h3>
+            {latest.map((post) => (
+              <div key={post.id} className='footer-post'>
+                <Link className='titles-btn-footer' to={`/blog/${post.id}`}>{post.title}</Link>
+                <p className='address-footer'>{post.data}</p>
+              </div>
+            ))}
+          </div>
 
-                  </FontAwesomeIcon>
-                  </button>
-                 </div>
-               </div>
-               <div className='footer-end-main__title'>
-               <h3 className='title-leader-main btn-recent'>Recent Posts</h3>
-               <button className='titles-btn-footer'>Kills you slowly</button>
-               <h4 className='address-footer'>November 8, 2019</h4>
-               <button className='titles-btn-footer'>Clout</button>
-               <h4 className='address-footer'>April 22, 2019</h4>
-               <button className='titles-btn-footer'>Jerome</button>
-               <h4 className='address-footer'>April 22, 2019</h4>               
-               </div>
-               <div className='footer-end-main__title'>
-               <h3 className='title-leader-main btn-recent'>Recent Comments</h3>
-               <button className='titles-btn-footer'>Elena Sobcky</button>
-               -<h4 className='address-footer'>Driving Engagement Online</h4>
-               <button className='titles-btn-footer'>John Michael</button>
-               -<h4 className='address-footer'>Designing for the Web in 2020</h4>
-               <button className='titles-btn-footer'>Anton Stockman</button>
-               <h4 className='address-footer'>Streamlining the Path Conversation</h4>
-               </div>
-           </div>
-         </div>
-       </div>
-    </div>
+          <div className='footer-end-main__title'>
+            <h3 className='title-leader-main btn-recent'>Pages</h3>
+            {PAGES.map((p) => (
+              <Link key={p.to} className='titles-btn-footer footer-page' to={p.to}>{p.label}</Link>
+            ))}
+          </div>
+        </div>
+
+        <p className='footer-bottom'>
+          © 2022–2026 {AUTHOR}. Design based on the Plaxer theme by promo-theme.com.
+        </p>
+      </div>
+    </footer>
   )
 };
 

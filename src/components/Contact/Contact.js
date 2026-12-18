@@ -1,8 +1,17 @@
-import React from 'react'
+import React, { useState } from 'react'
 import "./contact.scss"
 import {motion} from "framer-motion"
+import { TELEGRAM, TELEGRAM_USER, PORTFOLIO } from "../../contacts"
 
 const Contact = () => {
+  const [sent, setSent] = useState(false)
+
+  // There is no server behind this form, so it can't really send anything.
+  const submit = (e) => {
+    e.preventDefault()
+    setSent(true)
+  }
+
   return (
     <motion.div layout animate={{opacity: 1}} initial={{opacity: 0}} exit={{opacity: 0}}>
       <div className='bg-contact'>
@@ -10,31 +19,37 @@ const Contact = () => {
       </div>
       <div className='container'>
         <div>
-          <h1 className='contact-title'>Don’t shy to Contact us.</h1>
+          <h1 className='contact-title'>Don’t be shy — get in touch.</h1>
           <div className='parent-second-of-container'>
             <div className='parent__contact__second'>
-              <div className='child__contact__main'>
+              <form className='child__contact__main' onSubmit={submit}>
                 <div className='parent-contact__inputs'>
                   <input className='contact__input' type="text" placeholder='Your Name' />
                   <input className='contact__input' type="email" placeholder='Your E-mail' />
                 </div>
                 <div>
                   <textarea className='contact__input__message' placeholder='Message' />
-                  <button className='btn-contact-send'>Send</button>
+                  <button type="submit" className='btn-contact-send'>Send</button>
+                  {sent && (
+                    <p className='contact-notice' role="status">
+                      This form is a demo: the site has no server, so the message was not sent.
+                      Please write to me on <a href={TELEGRAM} target="_blank" rel="noopener noreferrer">Telegram</a>.
+                    </p>
+                  )}
                 </div>
-              </div>
+              </form>
               <div>
                 <div>
                   <h1 className='subtitle__contact'>Location</h1>
-                  <p className='text__contact'>Baker Street 223 B, London 423668</p>
+                  <p className='text__contact'>Tashkent, Uzbekistan</p>
                 </div>
                 <div className='child__title-contact'>
-                  <h1 className='subtitle__contact'>Phone</h1>
-                  <p className='text__contact'>+1 623-812-4957</p>
+                  <h1 className='subtitle__contact'>Telegram</h1>
+                  <p className='text__contact'><a className='contact-link' href={TELEGRAM} target="_blank" rel="noopener noreferrer">@{TELEGRAM_USER}</a></p>
                 </div>
                 <div className='child__title-contact'>
-                  <h1 className='subtitle__contact'>E-mail</h1>
-                  <p className='text__contact'>support@promo-theme.com</p>
+                  <h1 className='subtitle__contact'>Portfolio</h1>
+                  <p className='text__contact'><a className='contact-link' href={PORTFOLIO} target="_blank" rel="noopener noreferrer">azizdoni.netlify.app</a></p>
                 </div>
               </div>
             </div>
