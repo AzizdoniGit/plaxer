@@ -26,3 +26,6 @@ body::-webkit-scrollbar-thumb
 html{
 	scroll-behavior: smooth;
 }
+
+/* "Powered by Netlify" badge that Netlify injects on free projects */
+#nl-badge-frame { display: none !important; }

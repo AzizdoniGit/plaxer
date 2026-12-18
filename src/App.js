@@ -63,6 +63,8 @@ function App() {
         <Route path="/admin/*" element={<Admin />} />
         <Route path="/videoland" element={<Videoland />} >
       </Route>
+        {/* any unknown address → the 404 page instead of an empty screen */}
+        <Route path="*" element={<PageError />} />
 
       </Routes>
     </div>
