@@ -10,7 +10,7 @@ const Footer = () => {
          <div className='container'>
            <div className='grid-parent-footer'>
                <div>
-               <img className="logo" src="img/logo.png" alt="" />
+               <img className="logo" src="/img/logo.png" alt="" />
                <h3 className='subtext-footer'>Enter your email</h3>
                <hr className='hr-footer'/>
                <button className='sub-btn-footer'>➜ &#8291;&#8291; Subscribe</button>

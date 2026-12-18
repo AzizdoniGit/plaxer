@@ -42,7 +42,7 @@ const Sliders = () => {
       <div className="slider-parent-div">
       <Slider {...settings}>
         <div className="div-carousel-components">
-          <img className="images-of-carousel" src="img/pubg.jpg" alt="" />
+          <img className="images-of-carousel" src="/img/pubg.jpg" alt="" />
           <div>
             <div className="parent-of-card-compenents-carousel">
               <div className="second-parent-of-card-compenents-carousel">
@@ -70,7 +70,7 @@ const Sliders = () => {
           </div>
         </div>
         <div className="div-carousel-components">
-          <img className="images-of-carousel" src="img/cs.jpg" alt="" />
+          <img className="images-of-carousel" src="/img/cs.jpg" alt="" />
           <div>
             <div className="parent-of-card-compenents-carousel">
               <div className="second-parent-of-card-compenents-carousel">
@@ -98,7 +98,7 @@ const Sliders = () => {
           </div>
         </div>
         <div className="div-carousel-components">
-          <img className="images-of-carousel" src="img/fortnite.jpg" alt="" />
+          <img className="images-of-carousel" src="/img/fortnite.jpg" alt="" />
           <div>
             <div className="parent-of-card-compenents-carousel">
               <div className="second-parent-of-card-compenents-carousel">
@@ -126,7 +126,7 @@ const Sliders = () => {
           </div>
         </div>
         <div className="div-carousel-components">
-          <img className="images-of-carousel" src="img/dota.jpg" alt="" />
+          <img className="images-of-carousel" src="/img/dota.jpg" alt="" />
           <div>
             <div className="parent-of-card-compenents-carousel">
               <div className="second-parent-of-card-compenents-carousel">
@@ -154,7 +154,7 @@ const Sliders = () => {
           </div>
         </div>
         <div className="div-carousel-components">
-          <img className="images-of-carousel" src="img/csgo.jpg" alt="" />
+          <img className="images-of-carousel" src="/img/csgo.jpg" alt="" />
           <div>
             <div className="parent-of-card-compenents-carousel">
               <div className="second-parent-of-card-compenents-carousel">
@@ -182,7 +182,7 @@ const Sliders = () => {
           </div>
         </div>
         <div className="div-carousel-components">
-          <img className="images-of-carousel" src="img/fortnite1.jpg" alt="" />
+          <img className="images-of-carousel" src="/img/fortnite1.jpg" alt="" />
           <div>
             <div className="parent-of-card-compenents-carousel">
               <div className="second-parent-of-card-compenents-carousel">

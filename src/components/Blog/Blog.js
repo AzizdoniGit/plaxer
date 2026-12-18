@@ -1,31 +1,32 @@
-import React, { useState , useContext} from "react";
+import React, { useState, useContext } from "react";
 import "./blog.scss";
 import Footer from "../Footer/Footer";
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
 import { Context } from "../../context";
-import {motion , AnimatePresence} from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion";
+
+const FILTERS = [
+  { label: "All", value: "ALL" },
+  { label: "DOTA 2", value: "DOTA" },
+  { label: "FORTNITE", value: "FORTNITE" },
+  { label: "CS:GO", value: "CSGO" },
+  { label: "PUBG", value: "PUBG" },
+];
+
+const PAGE = 6;
 
 const Blog = () => {
-  const {blog} = useContext(Context)
-  const [noOfElements, setnoOfElements] = useState(6)
-  const loadMore = () => {
-    setnoOfElements(noOfElements + noOfElements)
-  }
+  const { blog } = useContext(Context);
+  const [category, setCategory] = useState("ALL");
+  const [visible, setVisible] = useState(PAGE);
 
-  const [second, setSecond] = useState(blog);
-  const slice = second.slice(0, noOfElements)
+  const list = category === "ALL" ? blog : blog.filter((post) => post.category === category);
+  const slice = list.slice(0, visible);
 
-  function filterElements(category) {
-    const mebs = blog.filter(function (div) {
-      return div.category === category
-    })
-    setSecond(mebs)
-  }
-
-  function FfilterElements(category) {
-    setSecond(blog, category)
+  const choose = (value) => {
+    setCategory(value);
+    setVisible(PAGE);
   };
-
 
   return (
     <div>
@@ -39,28 +40,17 @@ const Blog = () => {
       <div className="container-blog">
         <div className="second-parent-of-match-component">
           <div className="parent-of-buttons">
-            <div className="btn-parent">
-              <button id="buttons" onClick={() => FfilterElements('ALL')} className="btn-match-component">All</button>
-              <span className="span-of-border">/</span>
-            </div>
-            <div className="btn-parent">
-              <button id="buttons" onClick={() => filterElements(3)} className="btn-match-component">DOTA 2</button>
-              <span className="span-of-border">/</span>
-            </div>
-
-            <div className="btn-parent">
-              <button id="buttons" onClick={() => filterElements(4)} className="btn-match-component">FORTNITE</button>
-              <span className="span-of-border">/</span>
-            </div>
-
-            <div className="btn-parent">
-              <button id="buttons" onClick={() => filterElements(2)} className="btn-match-component">CS:GO</button>
-              <span className="span-of-border">/</span>
-            </div>
-
-            <div className="btn-parent">
-              <button id="buttons" onClick={() => filterElements(6)} className="btn-match-component">PUBG</button>
-            </div>
+            {FILTERS.map((f, i) => (
+              <div className="btn-parent" key={f.value}>
+                <button
+                  onClick={() => choose(f.value)}
+                  className={`btn-match-component${category === f.value ? " is-active" : ""}`}
+                >
+                  {f.label}
+                </button>
+                {i < FILTERS.length - 1 && <span className="span-of-border">/</span>}
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -68,30 +58,40 @@ const Blog = () => {
         <div className="parent-div-content-blog">
           <motion.div className="grid-of-blog-section">
             <AnimatePresence>
-              {slice.map(el => {
-                return (
-                  <motion.div layout animate={{opacity: 1}} initial={{opacity: 0}} exit={{opacity: 0}}  className="parent-map-blog">
-                    <Link to={`/blog/${el.id}`}><img className="img-blog" src={el.image} alt="" /></Link>
-                    <h3 className='data-blog'>{el.data}</h3>
-                    <h1 className="title-of-blog"><Link className="a-blog" to={`/blog/${el.id}`}>{el.name}</Link></h1>
-                    <Link to={`/blog/${el.id}`}> <button className="btn-link-blog">
-                      <button  className="btn-about-title slide_diagonal">Read More</button>
-                    </button>
-                    </Link>
-                  </motion.div>
-                )
-              })}
+              {slice.map((el) => (
+                <motion.div
+                  key={el.id}
+                  layout
+                  animate={{ opacity: 1 }}
+                  initial={{ opacity: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="parent-map-blog"
+                >
+                  <Link to={`/blog/${el.id}`}>
+                    <img className="img-blog" src={el.img} alt={el.title} />
+                  </Link>
+                  <h3 className="data-blog">{el.data}</h3>
+                  <h1 className="title-of-blog">
+                    <Link className="a-blog" to={`/blog/${el.id}`}>{el.title}</Link>
+                  </h1>
+                  <Link to={`/blog/${el.id}`} className="btn-link-blog">
+                    <span className="btn-about-title slide_diagonal">Read More</span>
+                  </Link>
+                </motion.div>
+              ))}
             </AnimatePresence>
-
           </motion.div>
         </div>
-        <div className="parent-load-more-btn">
-           <button onClick={() => loadMore()} className="btn-load-more-blog">Load More</button>
-          
-        </div>
+        {visible < list.length && (
+          <div className="parent-load-more-btn">
+            <button onClick={() => setVisible(visible + PAGE)} className="btn-load-more-blog">
+              Load More
+            </button>
+          </div>
+        )}
       </div>
       <div className="footer-blog">
-      <Footer/>
+        <Footer />
       </div>
     </div>
   );

@@ -37,7 +37,7 @@ const Homes = () => {
               <Grid className="card-component" container spacing={6}>
                 <Grid item lg={4} md={4} sm={12}>
                   <Card
-                    img="img/twitch.png"
+                    img="/img/twitch.png"
                     title="Twitch Streaming"
                     subTitle="New streams every day from our best players."
                   />
@@ -45,14 +45,14 @@ const Homes = () => {
                 <Grid item lg={4} md={4} sm={12}>
                   <Card
                     size="285px"
-                    img="img/gamepad.png"
+                    img="/img/gamepad.png"
                     title="eSport News"
                     subTitle="Get top streams and results from World Cyber Games."
                   />
                 </Grid>
                 <Grid item lg={4} md={4} sm={12}>
                   <Card
-                    img="img/cup.png"
+                    img="/img/cup.png"
                     title="Game Tournaments"
                     subTitle="Create your own games tournaments and share results."
                   />

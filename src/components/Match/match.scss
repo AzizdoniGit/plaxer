@@ -123,6 +123,33 @@
 .parent-card {
   background-color: #090611c9;
   margin-left: 10px;
+  min-width: 120px;
+  padding-top: 12px;
+  text-align: center;
+}
+
+// team emblem with initials (the old API sent pictures; now the emblem is drawn in CSS)
+.team-emblem {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgb(131, 65, 129), rgb(32, 88, 187) 61%);
+  box-shadow: 0 0 0 3px rgba(154, 80, 252, 0.25), 0 10px 30px rgba(32, 88, 187, 0.35);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.parent-card .text--main-match-components {
+  margin-left: 0;
+}
+
+.btn-match-component.is-active {
+  color: #9a50fc;
 }
 
 .parent-main-match-container {

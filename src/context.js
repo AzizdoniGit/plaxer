@@ -1,37 +1,25 @@
-import React, { createContext, useState, useEffect } from "react";
-import chartData from "./chartData"
-import dates from "./dates"
+import React, { createContext, useState } from "react";
+import chartData from "./chartData";
+import dates from "./dates";
+import matches from "./matches";
+import posts from "./data";
 
+// Matches and blog posts used to be loaded from http://81.95.232.205:8007.
+// That server is gone, and an https site can't call an http API anyway
+// (the browser blocks it as mixed content), so the data now lives in the project.
 const Context = createContext();
-const ContextProvider = ({ children }) => {
-  const [game, setGame] = useState([]);
-  const [blog , setBlog] = useState([])
-  console.log(game)
-  console.log(blog)
-  useEffect(() => {
-    async function getData() {
-      let response = await fetch('http://81.95.232.205:8007/Komandalar/')
-      let data = await response.json()
-      console.log(data);
-      setGame(data)
-    }
-    getData()
-  }, [])
-  useEffect(() => {
-    async function getBlog() {
-      let response = await fetch('http://81.95.232.205:8007/Blog/')
-      let blogs = await response.json()
-      console.log(blogs); 
-      setBlog(blogs)
-    }
-    getBlog()
-  },[])
 
-  const [date] = useState(chartData)
-  const [people] = useState(dates)
-  let name  = ""
+const ContextProvider = ({ children }) => {
+  const [game, setGame] = useState(matches);
+  const [blog, setBlog] = useState(posts);
+  const [date] = useState(chartData);
+  const [people] = useState(dates);
+  const name = "";
+
   return (
-    <Context.Provider value={{ game, setGame , name , people , date , blog , setBlog}}>{children}</Context.Provider>
+    <Context.Provider value={{ game, setGame, name, people, date, blog, setBlog }}>
+      {children}
+    </Context.Provider>
   );
 };
 

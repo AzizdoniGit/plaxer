@@ -23,7 +23,7 @@ export default class extends React.Component {
               </div>
             </Slide>
             <Slide index={1}>
-              <img className='slider-second' src='img/robo.jpg' alt='' />
+              <img className='slider-second' src='/img/robo.jpg' alt='' />
               <div className='component-of-carousel'>
                 <h2 className='h2-text'>
                   <p className='number-of-cart'>02</p>The New Game & <br /> awesome concept.
@@ -32,7 +32,7 @@ export default class extends React.Component {
               </div>
             </Slide>
             <Slide index={2}>
-              <img className='slider-third' src='img/tank.jpg' alt='' />
+              <img className='slider-third' src='/img/tank.jpg' alt='' />
               <div className='component-of-carousel'>
                 <h2 className='h2-text'>
                   <p className='number-of-cart'>03</p>Play with us in <br /> all new games.

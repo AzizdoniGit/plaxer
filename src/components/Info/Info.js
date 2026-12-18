@@ -1,15 +1,15 @@
 import React from 'react';
-import { useParams } from 'react-router-dom'
+import { useParams, Navigate } from 'react-router-dom'
 import data from '../../data';
 import "./Info.scss"
 
 const Info = () => {
     const params = useParams()
-    console.log(params.bleble)
-    const person = data.find((el) => {
-        return el.id == params.bleble
-    })
-  
+    const person = data.find((el) => String(el.id) === params.bleble)
+
+    // unknown post id → error page instead of a crash
+    if (!person) return <Navigate to="/pageerror" replace />
+
     return (
     <div className='container'>
       <div className='parent-blog-parent'>

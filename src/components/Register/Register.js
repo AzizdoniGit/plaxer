@@ -2,34 +2,14 @@ import React, { useState } from "react";
 import "./register.scss"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFacebook, faGoogle, faLinkedin, faTwitter } from "@fortawesome/free-brands-svg-icons";
-import { useNavigate , Link } from "react-router-dom";
-
 const Register = () => {
-    const [username, setUsername] = useState("");
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    
-    const history = useNavigate()
-    
-    async function register(e) {
+    const [notice, setNotice] = useState("");
+
+    // The registration server (81.95.232.205:8007) no longer exists,
+    // so the form stays on the page and honestly says it is a demo.
+    function register(e) {
       e.preventDefault()
-      const data = {
-        username: username,
-        email: email,
-        password: password,
-      };
-      const response = await fetch("http://81.95.232.205:8007/register/", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-      console.log(JSON.stringify(data));
-      const reg = await response.json()
-      console.log(reg)
-      localStorage.setItem("token", reg.token);
-      history("/")
+      setNotice("This is a demo version: sign-up is turned off for now.")
     }
     return (
     <div className='container-login'>
@@ -43,22 +23,18 @@ const Register = () => {
       </div>
       <div className="signup-classic">
         <h2 className='h2-title-log'>Or use the classical way</h2>
-        <form className="form">
+        <form className="form" onSubmit={register}>
           <fieldset className="username">
-            <input type="text" placeholder="username"
-              onChange={(e) => setUsername(e.target.value)} />              
+            <input type="text" placeholder="username" />              
           </fieldset>
           <fieldset className="email">
-            <input type="email" placeholder="email"
-              onChange={(e) => setEmail(e.target.value)}
-            />
+            <input type="email" placeholder="email" />
           </fieldset>
           <fieldset className="password">
-            <input lang="eng" type="password" placeholder="password"
-              onChange={(e) => setPassword(e.target.value)}
-            />
+            <input lang="eng" type="password" placeholder="password" />
           </fieldset>
-          <button className='btn log-btn-btn' type="submit" onClick={register}>Sign Up</button>
+          <button className='btn log-btn-btn' type="submit">Sign Up</button>
+          {notice && <p className="form-notice" role="status">{notice}</p>}
         </form>
       </div>
     </div>

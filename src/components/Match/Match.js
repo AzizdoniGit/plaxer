@@ -1,30 +1,47 @@
-import React, { useContext , useState } from "react";
+import React, { useContext, useState } from "react";
 import { Context } from "../../context";
 import "./match.scss";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTwitch } from "@fortawesome/free-brands-svg-icons";
 
+const FILTERS = [
+  { label: "All", value: "ALL" },
+  { label: "CS:GO", value: "CSGO" },
+  { label: "DOTA 2", value: "DOTA" },
+  { label: "FORTNITE", value: "FORTNITE" },
+  { label: "PUBG", value: "PUBG" },
+];
 
+const PAGE = 3;
+
+// Team emblem from the team's initials: "Night Owls" → "NO"
+const initials = (name) =>
+  name
+    .split(" ")
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+const TeamCard = ({ team }) => (
+  <div className="parent-card">
+    <div className="team-emblem" aria-hidden="true">{initials(team.name)}</div>
+    <h3 className="subtitle--main-match-components">{team.name}</h3>
+    <h3 className="text--main-match-components">{team.score}</h3>
+  </div>
+);
 
 const Match = () => {
-  const {game} = useContext(Context);
-  const [noOfElements, setnoOfElements] = useState(3)
-  const loadMore = () => {
-    setnoOfElements(noOfElements + noOfElements)
-  }
+  const { game } = useContext(Context);
+  const [category, setCategory] = useState("ALL");
+  const [visible, setVisible] = useState(PAGE);
 
-  const [first, setfirst] = useState(game);
-  const slice = first.slice(0, noOfElements)
+  const list = category === "ALL" ? game : game.filter((m) => m.category === category);
+  const slice = list.slice(0, visible);
 
-  function filterElements(category) {
-    const mebs = game.filter(function (div) {
-      return div.category === category
-    })
-    setfirst(mebs)
-    }
-
-  function FfilterElements(category) {
-    setfirst(game, category)
+  const choose = (value) => {
+    setCategory(value);
+    setVisible(PAGE);
   };
 
   return (
@@ -34,80 +51,51 @@ const Match = () => {
           <div className="second-parent-of-match-component">
             <h1>Latest matches</h1>
             <div className="parent-of-buttons">
-              <div className="btn-parent">
-                <button onClick={() => FfilterElements('ALL')} className="btn-match-component">All</button>
-                <span className="span-of-border">/</span>
-              </div>
-              <div className="btn-parent">
-                <button onClick={() => filterElements(3)} className="btn-match-component">CS:GO</button>
-                <span className="span-of-border">/</span>
-              </div>
-
-              <div className="btn-parent">
-                <button onClick={() => filterElements(4)} className="btn-match-component">DOTA 2</button>
-                <span className="span-of-border">/</span>
-              </div>
-
-              <div className="btn-parent">
-                <button onClick={() => filterElements(2)} className="btn-match-component">FORTNITE</button>
-                <span className="span-of-border">/</span>
-              </div>
-
-              <div className="btn-parent">
-                <button onClick={() => filterElements(1)} className="btn-match-component">PUBG</button>
-              </div>
+              {FILTERS.map((f, i) => (
+                <div className="btn-parent" key={f.value}>
+                  <button
+                    onClick={() => choose(f.value)}
+                    className={`btn-match-component${category === f.value ? " is-active" : ""}`}
+                  >
+                    {f.label}
+                  </button>
+                  {i < FILTERS.length - 1 && <span className="span-of-border">/</span>}
+                </div>
+              ))}
             </div>
           </div>
-          {slice.map(el => {
-            return (
-              <div className="parent-of-map">
+
+          {slice.map((el) => (
+            <div className="parent-of-map" key={el.id}>
               <div>
                 <div className="parent-main-match-container">
                   <div className="prent-card-parent">
-                    <div className="parent-card">
-                      <img
-                        className="images--main-match-components"
-                        src={el.image}
-                        alt=""
-                      />
-                      <h3 className="subtitle--main-match-components">{el.name}</h3>
-                      <h3 className="text--main-match-components">{el.achko}</h3>
-                    </div>
+                    <TeamCard team={el.team1} />
                     <h2 className="vs-code-title">VS</h2>
-                    <div className="parent-card">
-                      <img
-                        className="images--main-match-components"
-                        src={el.image}
-                        alt=""
-                      />
-                      <h3 className="subtitle--main-match-components">{el.name}</h3>
-                      <h3 className="text--main-match-components">{el.achko}</h3>
-                    </div>
+                    <TeamCard team={el.team2} />
                   </div>
                   <div className="parent-two-titles">
-                    <h1 className="h1-text-match">
-                      {el.text}
-                    </h1>
-                    <p className="p-title-match">DECEMBER {el.data} 4:00 PM</p>
+                    <h1 className="h1-text-match">{el.title}</h1>
+                    <p className="p-title-match">DECEMBER {el.day} 4:00 PM</p>
                   </div>
                 </div>
               </div>
               <div className="card-components-btn-match">
                 <button className="btn-twitch-card-match">
-                  <FontAwesomeIcon
-                    className="twitch-match-icon"
-                    icon={faTwitch}
-                  ></FontAwesomeIcon>
+                  <FontAwesomeIcon className="twitch-match-icon" icon={faTwitch} />
                   twitch stream
                 </button>
               </div>
             </div>
-            )
-          })}
-         
-         <div className="parent-load-more-btn">
-          <button onClick={() => loadMore()} className="btn-load-more-blog">Load More</button>
-        </div>
+          ))}
+
+          {visible < list.length && (
+            <div className="parent-load-more-btn">
+              <button onClick={() => setVisible(visible + PAGE)} className="btn-load-more-blog">
+                Load More
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -115,4 +103,3 @@ const Match = () => {
 };
 
 export default Match;
-

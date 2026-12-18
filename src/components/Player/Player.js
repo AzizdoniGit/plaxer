@@ -37,7 +37,7 @@ const Player = () => {
             </div>
           </Grid>
           <Grid item lg={6} md={6} sm={12}>
-            <img className="player-jpg" src="img/player.jpg" alt="" />
+            <img className="player-jpg" src="/img/player.jpg" alt="" />
           </Grid>
         </Grid>
       </Box>

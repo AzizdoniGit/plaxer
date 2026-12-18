@@ -36,7 +36,7 @@ const Number = () => {
     <div className="containerq">
       <div className="grid-container-card">
         <div className="out-parent">
-          <img className="twitch-num-img" src="img/twitch.png" alt="" />
+          <img className="twitch-num-img" src="/img/twitch.png" alt="" />
           <div className="parent-div--card">
             <div data-num="1300" class="number">
               0
@@ -46,7 +46,7 @@ const Number = () => {
           <h3>TWITCH STREAMS</h3>
         </div>
         <div className="out-parent">
-          <img className="twitch-num-img" src="img/youtube.png" alt="" />
+          <img className="twitch-num-img" src="/img/youtube.png" alt="" />
           <div className="parent-div--card">
             <div data-num="1100" class="number">
               0
@@ -56,7 +56,7 @@ const Number = () => {
           <h3>YOUTUBE STREAMS</h3>
         </div>
         <div className="out-parent">
-          <img className="twitch-num-img" src="img/playstation.png" alt="" />
+          <img className="twitch-num-img" src="/img/playstation.png" alt="" />
           <div className="parent-div--card">
             <div data-num="900" class="number">
               0
@@ -66,7 +66,7 @@ const Number = () => {
           <h3>PAST GAMES</h3>
         </div>
         <div className="out-parent">
-          <img className="twitch-num-img" src="img/team.png" alt="" />
+          <img className="twitch-num-img" src="/img/team.png" alt="" />
           <div className="parent-div--card">
             <div data-num="256" class="number">
               0

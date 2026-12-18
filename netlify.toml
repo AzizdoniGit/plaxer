@@ -1,0 +1,9 @@
+# React app (create-react-app). Netlify builds it itself on every push.
+[build]
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # CRA treats warnings as errors when CI=true; old code has many harmless warnings
+  CI = "false"
