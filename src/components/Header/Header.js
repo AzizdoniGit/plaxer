@@ -1,25 +1,29 @@
-import React from 'react'
+import React, { useContext } from 'react'
+import { Link } from 'react-router-dom'
 import "./header.scss"
+import { Context } from '../../context'
 
+// Dashboard cards: real numbers from the site's data (they used to be fake revenue figures)
 const Header = () => {
+    const { game, teams, blog } = useContext(Context)
+    const games = new Set(game.map((m) => m.category)).size
+
+    const cards = [
+        { title: "Matches", value: game.length, note: `across ${games} game${games === 1 ? "" : "s"}`, to: "/admin/matches" },
+        { title: "Teams", value: teams.length, note: "each with its own emblem", to: "/admin/teams" },
+        { title: "Blog posts", value: blog.length, note: "published on the site", to: "/blog" },
+    ]
+
     return (
         <div className='container-admin'>
             <div className='parent-of-three-section'>
-                <div className='main-section'>
-                   <h3 className='titles-header'>Revanue</h3>
-                   <h2 className='analitics'>$2,415  <num> -11.4 <arrow>↓</arrow></num></h2>  
-                   <p className='p-gray-of-analitics'>Compared to last month</p>
-                </div>
-                <div className='main-section'>
-                   <h3 className='titles-header'>Sales</h3>
-                   <h2 className='analitics'>$4,415 <num> -1.4 <arrow>↓</arrow></num></h2>  
-                   <p className='p-gray-of-analitics'>Compared to last month</p>
-                </div>
-                <div className='main-section'>
-                   <h3 className='titles-header'>Cost</h3>
-                   <h2 className='analitics'>$2,225  <num> +2.4 <arrows>↑</arrows></num></h2>  
-                   <p className='p-gray-of-analitics'>Compared to last month</p>
-                </div>
+                {cards.map((c) => (
+                    <Link key={c.title} to={c.to} className='main-section main-section--link'>
+                        <h3 className='titles-header'>{c.title}</h3>
+                        <h2 className='analitics'>{c.value}</h2>
+                        <p className='p-gray-of-analitics'>{c.note}</p>
+                    </Link>
+                ))}
             </div>
         </div>
     )

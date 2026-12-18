@@ -128,20 +128,16 @@
   text-align: center;
 }
 
-// team emblem with initials (the old API sent pictures; now the emblem is drawn in CSS)
-.team-emblem {
-  display: grid;
-  place-items: center;
-  width: 80px;
-  height: 80px;
-  margin: 0 20px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, rgb(131, 65, 129), rgb(32, 88, 187) 61%);
-  box-shadow: 0 0 0 3px rgba(154, 80, 252, 0.25), 0 10px 30px rgba(32, 88, 187, 0.35);
-  color: #fff;
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: 1px;
+// team emblem (SVG shield from components/TeamLogo)
+.match-team-logo {
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+  transition: transform 0.25s ease;
+}
+
+.parent-of-map:hover .match-team-logo {
+  transform: translateY(-3px) scale(1.04);
 }
 
 .parent-card .text--main-match-components {

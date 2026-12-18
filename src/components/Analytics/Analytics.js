@@ -8,20 +8,19 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend
+  ResponsiveContainer
 } from "recharts";
 
 function Analytics() {
     const {date} = useContext(Context)
-    console.log(date)
+
   return (
     <div className='container-analytic'>
     <div className='analytic'>
-    <h3 className='text-analytic'>User Analytics</h3>
+    <h3 className='text-analytic'>User Analytics <span className='demo-tag'>demo data</span></h3>
     <div className='color-text-title-chart'>
+    <ResponsiveContainer width="100%" height={360}>
     <LineChart
-      width={1450}
-      height={400}
       data={date}
       margin={{
         top: 5,
@@ -35,6 +34,7 @@ function Analytics() {
       <Tooltip />
       <Line type="monotone" dataKey="uv" stroke="#3361FF" />
     </LineChart>
+    </ResponsiveContainer>
     </div>
     </div>
     </div>

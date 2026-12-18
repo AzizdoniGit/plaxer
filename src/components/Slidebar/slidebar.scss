@@ -62,3 +62,84 @@
 @media only screen and (max-width: 430px) {
 
 }
+// active page + buttons in the admin sidebar
+.li-nav a.is-active {
+    color: #fff;
+    font-weight: 500;
+    text-shadow: 0 0 8px rgba(80, 90, 255, 0.9);
+}
+
+.li-nav a.is-active .png-images-nav {
+    opacity: 1;
+}
+
+.nav-action {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    color: rgb(224, 224, 224);
+}
+
+.nav-action:hover,
+.li-nav a:hover {
+    color: #fff;
+}
+
+.demo-note {
+    max-width: 170px;
+    margin: 22px 0 8px 0.1rem;
+    font-size: 12px;
+    line-height: 1.45;
+    color: rgb(140, 140, 160);
+}
+
+.demo-reset {
+    margin-left: 0.1rem;
+    padding: 6px 10px;
+    border: 1px solid rgb(51, 54, 255);
+    border-radius: 6px;
+    background: transparent;
+    color: rgb(170, 175, 255);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.demo-reset:hover {
+    background: rgb(51, 54, 255);
+    color: #fff;
+}
+
+// tablets and phones: the sidebar sits above the content as a compact menu
+@media only screen and (max-width: 900px) {
+    .body-nav {
+        position: static;
+        height: auto;
+        margin: 0 1rem 1.5rem;
+        padding: 0.4rem 1rem 1rem;
+        border-radius: 18px;
+    }
+
+    .ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 18px;
+        padding-left: 0;
+    }
+
+    .h7-title-nav {
+        display: none;
+    }
+
+    .demo-note {
+        flex-basis: 100%;
+        max-width: none;
+        margin: 10px 0 0;
+    }
+}

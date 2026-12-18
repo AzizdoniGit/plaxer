@@ -271,3 +271,15 @@
     margin: 20px auto;
   }
 }
+
+// visible demo credentials (there is no real backend)
+.demo-hint {
+  margin: -28px 0 22px;
+  font-size: 14px;
+  color: #666;
+}
+
+.demo-hint b {
+  color: rgb(69, 80, 230);
+  font-weight: 600;
+}

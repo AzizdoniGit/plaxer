@@ -1,15 +1,27 @@
-.parent-admin{
-    display: grid;
-    grid-template-columns: 0.7fr 5fr;
-}
-
-.parent-admin{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+// Admin layout: fixed sidebar on the left, fluid content on the right.
+// On narrow screens the sidebar becomes a block above the content.
+.parent-admin {
     color: white;
     margin-top: 6rem;
 }
 
-.child-admin{
-    margin-left: 17rem;
+.child-admin {
+    min-width: 0;
+    margin-left: 16rem;
+    padding-right: 2rem;
+}
+
+@media only screen and (max-width: 900px) {
+    .child-admin {
+        margin-left: 0;
+        padding: 0 1rem;
+    }
+
+    // the dashboard blocks have their own left margin for the desktop layout
+    .child-admin .parent-of-three-section,
+    .child-admin .container-analytic,
+    .child-admin .container-mem,
+    .child-admin .admin-page {
+        margin-left: 0;
+    }
 }

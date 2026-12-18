@@ -1,0 +1,291 @@
+// Shared styles for the admin content pages (Teams, Matches)
+$accent: rgb(67, 70, 250);
+$glow: 0px 2px 49px -1px rgba(0, 138, 244, 0.4);
+
+.admin-page {
+  max-width: 1150px;
+  margin-left: 2rem;
+  padding-bottom: 4rem;
+  color: #fff;
+}
+
+.admin-page__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+
+  h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+  }
+
+  span {
+    color: rgb(140, 140, 160);
+  }
+}
+
+.admin-card {
+  padding: 1.6rem;
+  border-radius: 9px;
+  background: #000;
+  box-shadow: $glow;
+}
+
+.admin-card + .admin-card {
+  margin-top: 2rem;
+}
+
+.admin-card__title {
+  margin-bottom: 1.2rem;
+  color: $accent;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+// form
+.admin-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.4rem;
+  align-items: end;
+}
+
+.admin-form--with-preview {
+  grid-template-columns: 1fr 1fr 150px;
+}
+
+.admin-field {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: rgb(170, 170, 190);
+
+  input,
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgb(45, 45, 70);
+    border-radius: 6px;
+    background: rgb(12, 12, 22);
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  input:focus,
+  select:focus {
+    border-color: $accent;
+  }
+
+  input[type="color"] {
+    height: 44px;
+    padding: 4px;
+    cursor: pointer;
+  }
+}
+
+.admin-field--wide {
+  grid-column: 1 / -1;
+}
+
+.admin-colors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.admin-preview {
+  grid-row: span 3;
+  display: grid;
+  justify-items: center;
+  align-self: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgb(170, 170, 190);
+  text-align: center;
+}
+
+.admin-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-btn {
+  padding: 10px 18px;
+  border: 1px solid $accent;
+  border-radius: 6px;
+  background: $accent;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: filter 0.2s ease, background 0.2s ease;
+
+  &:hover {
+    filter: brightness(1.15);
+  }
+}
+
+.admin-btn--ghost {
+  background: transparent;
+  color: rgb(180, 185, 255);
+}
+
+.admin-btn--danger {
+  border-color: rgb(200, 40, 60);
+  background: transparent;
+  color: rgb(255, 120, 135);
+
+  &:hover {
+    background: rgb(200, 40, 60);
+    color: #fff;
+    filter: none;
+  }
+}
+
+.admin-btn--small {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.admin-error {
+  color: rgb(255, 120, 135);
+  font-size: 14px;
+}
+
+.admin-empty {
+  color: rgb(150, 150, 170);
+
+  a {
+    color: rgb(140, 150, 255);
+  }
+}
+
+// teams grid
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.team-tile {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 1.2rem 1rem;
+  border: 1px solid rgb(30, 30, 50);
+  border-radius: 9px;
+  text-align: center;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: $accent;
+  }
+
+  b {
+    font-weight: 600;
+  }
+
+  small {
+    color: rgb(140, 140, 160);
+  }
+
+  .admin-tile-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+  }
+}
+
+.team-tile.is-editing {
+  border-color: $accent;
+  box-shadow: 0 0 0 1px $accent inset;
+}
+
+// matches list
+.match-rows {
+  display: grid;
+  gap: 10px;
+}
+
+.match-row {
+  display: grid;
+  grid-template-columns: 90px 1.6fr 1.2fr 70px auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 12px 14px;
+  border: 1px solid rgb(30, 30, 50);
+  border-radius: 9px;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: $accent;
+  }
+
+  &.is-editing {
+    border-color: $accent;
+    box-shadow: 0 0 0 1px $accent inset;
+  }
+}
+
+.game-badge {
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(67, 70, 250, 0.18);
+  color: rgb(170, 175, 255);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.match-row__teams {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+
+  .score {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgb(20, 20, 35);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+.match-row__title {
+  color: rgb(200, 200, 215);
+  font-size: 14px;
+}
+
+.match-row__day {
+  color: rgb(140, 140, 160);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.match-row__actions {
+  display: flex;
+  gap: 6px;
+}
+
+@media (max-width: 1200px) {
+  .admin-form,
+  .admin-form--with-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-preview {
+    grid-row: auto;
+  }
+
+  .match-row {
+    grid-template-columns: 1fr;
+  }
+}

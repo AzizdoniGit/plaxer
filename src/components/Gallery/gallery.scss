@@ -115,6 +115,10 @@ x*{
 }
 
 @media only screen and (max-width: 430px){
+    // 100% + 10px margins stuck out of the screen
+    .thumbs{
+        width: auto;
+    }
     .img-gallery-grid{
         width: 95%;
         height: auto;

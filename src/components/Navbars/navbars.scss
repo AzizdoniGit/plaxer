@@ -223,7 +223,8 @@ li:focus .a-navbar:focus {
 
 
 @media only screen and (max-width: 430px) {
-  ul {
+  // only the top menu (it used to hide every <ul> on the page, e.g. the admin sidebar)
+  .site-menu {
     position: absolute;
     top: 0;
     right: 0;
@@ -237,7 +238,7 @@ li:focus .a-navbar:focus {
     -moz-box-shadow: -12px 5px 17px 2px rgba(34, 60, 80, 0.2);
     box-shadow: -12px 5px 17px 2px rgba(34, 60, 80, 0.2);
   }
-  .showNavbar {
+  .site-menu.showNavbar {
     width: 80%;
     height: 100vh;
     padding: 3rem 3rem 3rem 0rem;
@@ -252,16 +253,16 @@ li:focus .a-navbar:focus {
     background: #181818;
   }
 
-  li .a-navbar {
+  .site-menu li .a-navbar {
     font-weight: 600;
     font-size: 13px;
   }
 
-  li {
+  .site-menu li {
     padding: 10px;
   }
 
-  li:hover {
+  .site-menu li:hover {
     background: rgba(2, 25, 152, 1);
     background: -webkit-linear-gradient(
       right,

@@ -29,7 +29,7 @@ const Navbars = () => {
       <div className="container-nav">
         <nav>
           <img className="logo" src="/img/logo.png" alt="" />
-          <ul className={`${openNav ? "showNavbar" : ""}`}>
+          <ul className={`site-menu${openNav ? " showNavbar" : ""}`}>
              <li>
               <Link className="a-navbar" to="/admin">Admin</Link>
             </li>

@@ -14,9 +14,8 @@
 }
 
 .members{
-    width: 400px;
-    margin-right: 20px;
-    padding-right: 20px;
+    min-width: 0;
+    padding: 0 1rem 1.2rem;
     margin-top: 1.6rem;
     border-radius: 9px;
     -webkit-box-shadow: 0px 2px 49px -1px rgba(0, 138, 244, 0.4);
@@ -74,7 +73,8 @@
 
 .parennt-of-member{
     display: grid;
-    grid-template-columns: 0.4fr 1fr;
+    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+    column-gap: 30px;
 }
 
 .parent-of-the-texts{
@@ -94,9 +94,9 @@
     -webkit-box-shadow: 0px 2px 49px -1px rgba(0, 138, 244, 0.4);
     -moz-box-shadow: 0px 2px 49px -1px rgba(0, 138, 244, 0.4);
     box-shadow: 0px 2px 49px -1px rgba(0, 138, 244, 0.4);
-    padding-left: 2rem;
+    padding: 0 1.5rem 0 2rem;
     margin-bottom: 1rem;
-    width: 100%;
+    min-width: 0;
 }
 
 .elem{
@@ -144,8 +144,64 @@
     padding-bottom: 30px;
 }
 
-@media only screen and (max-width: 430px) {
+@media only screen and (max-width: 1100px) {
    .parennt-of-member{
-       display: grid;
+       grid-template-columns: 1fr;
    }
+}
+
+// phones: keep match + score, drop the game and date columns
+@media only screen and (max-width: 600px) {
+   .the-parent-of-main-section-third{
+       padding: 0 1rem;
+   }
+
+   .parent-of-the-texts,
+   .elem{
+       grid-template-columns: minmax(0, 1fr) auto;
+       column-gap: 10px;
+   }
+
+   .parent-of-the-texts > :nth-child(2),
+   .parent-of-the-texts > :nth-child(3),
+   .elem > :nth-child(2),
+   .elem > :nth-child(3){
+       display: none;
+   }
+}
+// legend under the "Matches by game" pie
+.pie-legend {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 0 1rem;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    color: rgb(200, 200, 215);
+
+    span {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 8px;
+        border-radius: 3px;
+    }
+}
+
+.logo-overlap {
+    margin-left: -8px;
+}
+
+.see-all {
+    margin-left: 10px;
+    font-size: 13px;
+    color: rgb(130, 140, 255);
+    text-decoration: none;
+}
+
+.score-badge {
+    background-color: rgba(80, 90, 255, 0.2);
+    color: rgb(190, 195, 255);
+    font-weight: 600;
+    white-space: nowrap;
 }

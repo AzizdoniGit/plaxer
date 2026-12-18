@@ -3,6 +3,7 @@ import { Context } from "../../context";
 import "./match.scss";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTwitch } from "@fortawesome/free-brands-svg-icons";
+import TeamLogo from "../TeamLogo/TeamLogo";
 
 const FILTERS = [
   { label: "All", value: "ALL" },
@@ -14,25 +15,17 @@ const FILTERS = [
 
 const PAGE = 3;
 
-// Team emblem from the team's initials: "Night Owls" → "NO"
-const initials = (name) =>
-  name
-    .split(" ")
-    .map((word) => word[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
-const TeamCard = ({ team }) => (
+// side = { id, score }; the team itself (name, emblem) comes from the teams list
+const TeamCard = ({ side, team }) => (
   <div className="parent-card">
-    <div className="team-emblem" aria-hidden="true">{initials(team.name)}</div>
-    <h3 className="subtitle--main-match-components">{team.name}</h3>
-    <h3 className="text--main-match-components">{team.score}</h3>
+    <TeamLogo team={team} size={76} className="match-team-logo" />
+    <h3 className="subtitle--main-match-components">{team ? team.name : "TBD"}</h3>
+    <h3 className="text--main-match-components">{side.score}</h3>
   </div>
 );
 
 const Match = () => {
-  const { game } = useContext(Context);
+  const { game, teamById } = useContext(Context);
   const [category, setCategory] = useState("ALL");
   const [visible, setVisible] = useState(PAGE);
 
@@ -70,9 +63,9 @@ const Match = () => {
               <div>
                 <div className="parent-main-match-container">
                   <div className="prent-card-parent">
-                    <TeamCard team={el.team1} />
+                    <TeamCard side={el.team1} team={teamById(el.team1.id)} />
                     <h2 className="vs-code-title">VS</h2>
-                    <TeamCard team={el.team2} />
+                    <TeamCard side={el.team2} team={teamById(el.team2.id)} />
                   </div>
                   <div className="parent-two-titles">
                     <h1 className="h1-text-match">{el.title}</h1>

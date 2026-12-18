@@ -10,6 +10,7 @@
 
 .container-analytic{
     max-width: 1585px;
+    min-width: 0;
     margin-left: 2rem;
 }
 
@@ -42,4 +43,13 @@
 
 .recharts-tooltip-wrapper{
     background-color: violet;
+}
+.demo-tag {
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(67, 70, 250, 0.18);
+    color: rgb(170, 175, 255);
+    font-size: 12px;
+    vertical-align: middle;
 }
