@@ -25,7 +25,9 @@ const Footer = () => {
       <div className='container'>
         <div className='grid-parent-footer'>
           <div>
-            <img className="logo" src="/img/logo.png" alt="Plaxer" />
+            <Link to="/" aria-label="Plaxer — home page" onClick={() => window.scrollTo({ top: 0 })}>
+              <img className="logo" src="/img/logo.png" alt="Plaxer" />
+            </Link>
             <p className='subtitle-footer'>
               A gaming and eSports website built with React: matches, blog, gallery and a demo admin panel.
             </p>

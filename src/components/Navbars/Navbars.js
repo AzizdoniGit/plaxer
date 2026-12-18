@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
 import "./navbars.scss";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const Navbars = () => {
   const [openNav, setOpenNav] = useState(false);
+  const { pathname } = useLocation();
   const [navSize, setnavSize] = useState("50px");
   const [navColor, setnavColor] = useState("transparent");
   const listenScrollEvent = () => {
@@ -17,6 +18,24 @@ const Navbars = () => {
     };
   }, []);
 
+  // phone menu: close it after going to another page and on Escape
+  useEffect(() => {
+    setOpenNav(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!openNav) return undefined;
+    const onKey = (e) => e.key === "Escape" && setOpenNav(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openNav]);
+
+  // the logo always leads to the top of the home page
+  const goHome = () => {
+    setOpenNav(false);
+    window.scrollTo({ top: 0 });
+  };
+
   return (
     <div
       className="parent-of-nav section-nav"
@@ -28,7 +47,13 @@ const Navbars = () => {
     >
       <div className="container-nav">
         <nav>
-          <img className="logo" src="/img/logo.png" alt="" />
+          <Link to="/" className="logo-link" aria-label="Plaxer — home page" onClick={goHome}>
+            <img className="logo" src="/img/logo.png" alt="Plaxer" />
+          </Link>
+          {/* tap outside the open phone menu closes it */}
+          {openNav && (
+            <div className="site-menu-backdrop" aria-hidden="true" onClick={() => setOpenNav(false)} />
+          )}
           <ul className={`site-menu${openNav ? " showNavbar" : ""}`}>
              <li>
               <Link className="a-navbar" to="/admin">Admin</Link>
@@ -80,12 +105,13 @@ const Navbars = () => {
             </li>
           </ul>
           <input
-            onClick={() => setOpenNav(!openNav)}
+            checked={openNav}
+            onChange={() => setOpenNav(!openNav)}
             className="btn-navbar"
             id="menu__toggle"
             type="checkbox"
           />
-          <label className="menu__btn btn-navbar" for="menu__toggle">
+          <label className="menu__btn btn-navbar" htmlFor="menu__toggle" aria-label="Menu">
             <span></span>
           </label>
         </nav>
