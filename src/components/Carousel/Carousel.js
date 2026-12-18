@@ -6,7 +6,7 @@ import "./carousel.scss"
 export default class extends React.Component {
   render() {
     return (
-      <div>
+      <div className='hero-carousel'>
         <CarouselProvider
           naturalSlideWidth={100}
           naturalSlideHeight={100}

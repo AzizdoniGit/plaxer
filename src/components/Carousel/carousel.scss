@@ -11,29 +11,41 @@
   margin: auto;
 }
 
-.slider-first {
-  width: 100%;
-  height: auto;
-  padding-left: 150px;
-}
-
-.slider-second {
-  width: 100%;
-  height: 1000px;
-}
-
-.slider-third {
-  width: 100%;
-  height: 1000px;
-}
-
 .slideInner___2mfX9 {
   background-color: #010204;
 }
 
-.horizontalSlider___281Ls {
-  height: 1000px;
+/* Hero: every slide has the same height, set by the screen height (560-1000px).
+   The images fill it and get cropped (object-fit), so they never stretch or
+   leave an empty black block under them. */
+.hero-carousel {
+  --hero-h: clamp(560px, 100vh, 1000px);
+  position: relative;
 }
+
+.hero-carousel .carousel__slider,
+.hero-carousel .carousel__slide {
+  height: var(--hero-h);
+}
+
+.hero-carousel .carousel__slide {
+  padding-bottom: 0 !important; // the library sets a square slide inline
+}
+
+.slider-first,
+.slider-second,
+.slider-third {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// keep each picture's subject in frame when the sides get cropped
+.slider-first { object-position: 62% 20%; }
+.slider-second { object-position: 66% 50%; }
+.slider-third { object-position: 38% 70%; }
 
 .h2-text {
   color: white;
@@ -75,7 +87,7 @@
 
 .two-elder-childs {
   position: absolute;
-  top: 50rem;
+  bottom: 18%;
   left: 15%;
 }
 
@@ -266,45 +278,46 @@ spam {
   font-weight: 900;
 }
 
-@media only screen and (max-width: 430px) {
-  .slider-first {
-    width: 1440px;
-    height: 800px;
-    padding-left: 0px;
-    float: left;
-    margin: 1px -296px -40px -500px;
-    overflow: hidden;
-  }
-
-  .slider-second {
-    width: 620px;
-    height: 800px;
-    float: left;
-    overflow: hidden;
-  }
-
-  .slider-third {
-    width: 1440px;
-    height: 800px;
-  }
-
-  .two-elder-childs {
-    position: absolute;
-    top: 45rem;
-    left: 30px;
-  }
+@media only screen and (max-width: 900px) {
   .h2-text {
-    color: white;
-    font-size: 33px;
-    font-weight: 500;
-    line-height: 120%;
+    font-size: 36px;
   }
   .component-of-carousel {
-    position: absolute;
-    top: 80%;
-    left: 30px;
+    left: 40px;
+    right: 40px;
   }
-  .carousel__slider {
-    height: 850px;
+  .two-elder-childs {
+    left: 60px;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .hero-carousel {
+    --hero-h: clamp(560px, 100vh, 820px);
+  }
+  // darken the bottom so the text stays readable over the picture
+  .hero-carousel .carousel__inner-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(1, 2, 4, 0) 35%, rgba(1, 2, 4, 0.9) 80%);
+    pointer-events: none;
+  }
+  .component-of-carousel {
+    top: auto;
+    bottom: 130px;
+    left: 24px;
+    right: 24px;
+    z-index: 1;
+  }
+  .h2-text {
+    font-size: 30px;
+  }
+  .btn-first-carousel-section {
+    margin-top: 18px;
+  }
+  .two-elder-childs {
+    bottom: 60px;
+    left: 44px;
   }
 }
